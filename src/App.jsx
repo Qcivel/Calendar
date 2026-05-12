@@ -1,10 +1,7 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+
 import './App.css'
 import Day from './Day.jsx'
-import { jsx } from 'react/jsx-runtime'
+import FormCalendar from './FormCalendar'
 
 const MONTH = ['Janvier','Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Aout', 'Septembre', 'Octobre', 'Novembre', 'Decembre']
 
@@ -16,23 +13,34 @@ console.log(DAY_LETTER)
 
 function App() {
   const ROW = []
-  
-  for(let j = 1 ; j< 32 ; j++ ){
-    ROW.push(<Day jour={j} className={"backgroundOrange"}/>)
+
+  function handleSubmit(event){
+    event.preventDefault()
+    const INPUT = document.querySelectorAll("input")
+    INPUT.forEach(element=>console.log(element.value))
   }
 
+  function handleClick(event){
+    const DIV_DAYS = document.querySelectorAll(".days div")
+    DIV_DAYS.forEach(day=> day.classList.contains("selected") ? day.classList.remove("selected") : null)
+    event.target.classList.toggle("selected")
+  }
+  for(let j = 1 ; j< 32 ; j++ ){
+    ROW.push(<Day jour={j} className={"backgroundOrange"} onClick={event=>handleClick(event)}/>)
+  }
   return (
     <>
+      <FormCalendar onSubmit={event=>handleSubmit(event)}/>
       <article className='card'>
-        <Day jour={MONTH[9]} className='mounth' />
-        <section className='grid-7'>
+        <Day jour={MONTH[9]} className='mounth'/>
+        <section className='grid-7' >
           {DAY_LETTER.map((element,index)=>{
-            return <Day jour={element} className={"backgroundOrange"} key={index}/>
+            return <Day jour={element} className={""} key={index} />
           })}
         </section>
         <section className='grid-7 days'>
           {ROW.map((element, index)=>{
-            return <Day jour={element} className={"backgroundOrange"} key={index}/>
+            return <Day jour={element} className={""} key={index}/>
           })}
         </section>
       </article>

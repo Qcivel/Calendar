@@ -1,4 +1,6 @@
-
+.card{
+  width: 500px;
+}
 .grid-7{
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -11,7 +13,7 @@
 
 .days{
   margin: 3px;
-  
+  gap: 15px;
 }
 
 .mounth{
@@ -26,5 +28,9 @@
 
 .grid-7.days :nth-child(n){
   border: solid rgb(201, 201, 201) 1px;
+}
 
+.selected{
+  background-color: orange;
+  border-radius: 50%;
 }

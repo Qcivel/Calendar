@@ -1,9 +1,10 @@
 
 
-function Day({jour, className}){
-    return <div className={className}>
+function Day({jour, className, onClick}){
+    return <div className={className} onClick={onClick}>
         {jour}
     </div>
 }
 
 export default Day
+
